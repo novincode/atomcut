@@ -1,0 +1,107 @@
+name: Release
+
+# Builds the desktop apps and publishes a GitHub Release ON THIS PUBLIC REPO.
+# The app SOURCE lives in the private repo `novincode/atomcut-repo`; this
+# workflow checks it out with a read-only token (secret: SOURCE_TOKEN) and
+# builds it. Nothing about the source is published — only the installers.
+#
+# Trigger it two ways:
+#   • Actions tab → "Release" → Run workflow  (pick a version, e.g. 0.1.0)
+#   • push a tag `v*` to THIS repo
+# From the private repo you can also run:  pnpm release 0.1.0
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version, no leading v (e.g. 0.1.0)"
+        required: true
+      ref:
+        description: "Source ref in atomcut-repo to build"
+        required: false
+        default: main
+  push:
+    tags: ["v*"]
+
+jobs:
+  release:
+    permissions:
+      contents: write # create the Release + upload assets on this repo
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-latest # Apple Silicon + Intel in one universal build
+            args: "--target universal-apple-darwin"
+            rust-targets: "aarch64-apple-darwin,x86_64-apple-darwin"
+          - platform: ubuntu-22.04
+            args: ""
+            rust-targets: ""
+          - platform: windows-latest
+            args: ""
+            rust-targets: ""
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - name: Check out private source
+        uses: actions/checkout@v4
+        with:
+          repository: novincode/atomcut-repo
+          ref: ${{ github.event.inputs.ref || 'main' }}
+          token: ${{ secrets.SOURCE_TOKEN }}
+
+      - name: Resolve version
+        id: meta
+        shell: bash
+        run: |
+          if [ -n "${{ github.event.inputs.version }}" ]; then
+            V="${{ github.event.inputs.version }}"
+          else
+            V="${GITHUB_REF_NAME#v}"
+          fi
+          echo "tag=v$V" >> "$GITHUB_OUTPUT"
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust-targets }}
+
+      - name: Cache Rust build
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop/src-tauri
+
+      - name: Install Linux system deps
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libappindicator3-dev \
+            librsvg2-dev \
+            patchelf \
+            libgtk-3-dev
+
+      - name: Install JS dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build & publish release
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: apps/desktop
+          tagName: ${{ steps.meta.outputs.tag }}
+          releaseName: "AtomCut ${{ steps.meta.outputs.tag }}"
+          releaseBody: "Download the installer for your platform below. First launch is unsigned — see the README."
+          releaseDraft: true
+          prerelease: false
+          args: ${{ matrix.args }}
