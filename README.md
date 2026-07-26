@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="./logo.png" alt="AtomCut logo" width="180" />
+
 # ⚛️ AtomCut
 
 ### A creative studio for motion — free to download and use.
