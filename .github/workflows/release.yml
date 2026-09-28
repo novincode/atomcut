@@ -20,7 +20,26 @@ on:
         default: main
 
 jobs:
+  # ONE release, opened before any build uploads. electron-builder creates the
+  # release itself when it finds none, and that check-then-create is not atomic:
+  # three platform jobs (and two parallel uploads inside one job) that upload
+  # close together each create their own draft. v3.7.0 came out as three
+  # releases that way, and `publish` below published one of them at random.
+  draft:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open the draft release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          V: ${{ github.event.inputs.version }}
+        run: |
+          gh release view "v$V" -R novincode/atomcut >/dev/null 2>&1 \
+            || gh release create "v$V" -R novincode/atomcut --draft --title "$V" --notes ""
+
   build:
+    needs: draft
     permissions:
       contents: write
     strategy:
