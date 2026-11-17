@@ -72,12 +72,19 @@ jobs:
         run: |
           node -e "const f='apps/desktop/package.json';const p=require('./'+f);p.version='${{ github.event.inputs.version }}';require('fs').writeFileSync(f,JSON.stringify(p,null,2)+'\n')"
 
+      # Path filters, not package names: names changed in the engine split and
+      # pnpm skips a filter that matches nothing without failing, which shipped
+      # 4.34.0 and 4.34.1 without the offline snapshot. The desktop build now
+      # refuses when apps/web/out is missing.
       - name: Build web bundle (static export)
-        run: pnpm --filter @atomcut/web build:static
+        run: pnpm --filter ./apps/web run build:static
+        env:
+          PRODUCT: atomcut
 
       - name: Build & publish desktop installers
-        run: pnpm --filter @atomcut/desktop exec electron-builder --publish always
+        run: pnpm --filter ./apps/desktop exec electron-builder --publish always
         env:
+          PRODUCT: atomcut
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   publish:
