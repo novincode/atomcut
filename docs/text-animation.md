@@ -6,6 +6,15 @@ Text isn't just another layer. Reveal it letter by letter or word by word, pick 
 
 ![Word-level caption timings beside a video preview in AtomCut](../assets/studio-captions.webp)
 
+## Make a title with a sound on each word
+
+1. Add a text layer and type **Make it move**. Select the layer and open **Animate → Text animate in**.
+2. Choose **Pop in** and set **Per** to **Word**. Under **Timing**, set the duration per word to **200 ms** and the stagger between words to **150 ms**.
+3. Open **Sound → Text animate in**, click **Add sound**, and choose a short click. The slot uses the same word timing as the animation.
+4. Play from the start of the text clip. After each word appears, let the full title sit long enough to read. Export an MP4 or WebM with audio.
+
+The three words start 0, 150, and 300 ms into the reveal when Delay and Jitter are both zero. The last word takes another 200 ms to finish. Keep the clip longer than half a second so it can hold after the entrance.
+
 ## Reveal by letter, word, or line
 
 Every text-in preset animates in a unit — `letter`, `word`, or `line` — with its own duration and a stagger delay between one unit and the next, so “pop in each letter, 40ms apart” and “fade up each word, 120ms apart” are the same system with different numbers. Built-in presets: _typewriter, fade-up, blur-in, slide-down, pop-in, bounce-in, wave, flip-up, fade, slide-left, slide-right, zoom-out, spin-in, whip,_ and _drift_. Each keys in through the same [keyframe engine](keyframes.md) as everything else, with its own easing curve.
@@ -26,7 +35,7 @@ Keyframe a text layer's content and the change becomes a cut. The letters the ed
 
 Turn on typing sound for a text layer and every revealed unit gets an audible hit, scheduled against the audio clock rather than the frame rate — so it stays sample-accurate at any playback speed. Pick a synthesized pack — _mechanical, soft, vintage, thock, digital,_ or _pop_ — or bring your own.
 
-Sound comes in two voices, _In_ and _Out_, mirroring the two animations they ride — so text can be heard leaving as well as arriving, and can leave with a completely different character than it came in with. A light click typing on; a low thud wiping off.
+The **Text animate in** and **Text animate out** slots have their own sound stacks. Use a light click for the entrance and a low thud for the exit, or layer multiple sounds on the same event.
 
 To use your own sound: drop in a file, see its real decoded waveform, and drag the hit-point marker onto the transient you want to land on each letter or word's appearance — AtomCut suggests the loudest peak automatically. Save it to the current project or to every project, so it's ready next time. Volume, pitch and a randomness amount are all adjustable, so repeated hits don't sound identical.
 

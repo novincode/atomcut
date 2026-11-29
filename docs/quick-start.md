@@ -16,7 +16,7 @@ Grab a tool from the toolbar and draw. Press `T` for text, `R` for a rectangle, 
 
 ## 3. Animate it
 
-Move the playhead, change a property (drag the layer, change its color), and AtomCut plants a keyframe. Turn on **record mode** and any edit you make becomes a keyframe at the playhead — this is how you keyframe _anything_. See [Keyframe anything](keyframes.md).
+Select a layer and put the playhead at the start of its clip. In **Properties**, click the keyframe diamond beside **Position**. Move the playhead forward, drag the layer to a new spot, and check the timeline for the second keyframe. If you want to keyframe several properties as you edit, turn on **Record mode**. See [Keyframe anything](keyframes.md).
 
 ## 4. Preview
 
@@ -25,6 +25,8 @@ Hit `Space` to play. Scrub the timeline ruler to move through time; everything u
 ## 5. Export
 
 Open export and choose MP4, a PNG sequence, WebM, or a vector format like SVG or Lottie. Full details in [Exporting](exporting.md).
+
+Try another exercise with [a title that plays a sound on each word](text-animation.md#make-a-title-with-a-sound-on-each-word).
 
 ---
 
