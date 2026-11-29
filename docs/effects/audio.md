@@ -4,6 +4,8 @@
 
 Every audio clip — and every video clip's embedded track — carries keyframeable gain, fades, a parametric EQ and independent pitch control.
 
+[Browse all 12 built-in audio effects](../effects.md#audio-effects), including Equalizer, Compressor, Reverb, Echo, Saturator, Filter, Chorus, Phaser, Tremolo, Ring mod, Bitcrush, and Stereo.
+
 ## Gain &amp; fades
 
 `gain` is a linear multiplier from 0 to 4 (up to +12 dB), keyframeable via the `gain` path. Every clip also carries a universal `audioMix.volume` trim on top of it. Drag the fade handles at either edge for a `fadeIn`/ `fadeOut` ramp, each with its own duration and easing curve. Fades **multiply** the gain envelope rather than overriding it — DaVinci Resolve's model — so a fade and gain keyframes always compose instead of fighting each other.

@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="assets/atomcut-masthead.webp" alt="The official AtomCut mark and wordmark on graphite with orange and pink acrylic arcs" width="1000">
+  <img src="assets/atomcut-motion-design-video-editor.webp" alt="AtomCut motion design and video editor showing the black hole project, AI agent panel, and animation timeline" width="1000">
 </p>
 
-# AtomCut Studio
+# AtomCut Studio — Motion Design, 3D Animation & Video Editor
 
-AtomCut is a motion design and video editor for the browser, macOS, Windows, and Linux. Draw on an infinite canvas, edit footage and sound on a multitrack timeline, and animate the same layers with keyframes and Bézier curves. Projects save on your machine, and you can start without an account.
+AtomCut is a motion design, 3D animation, and video editor for the browser, macOS, Windows, and Linux. Draw on an infinite canvas, edit footage and sound on a multitrack timeline, and animate the same layers with keyframes and Bézier curves. Projects save on your machine, and you can start without an account.
 
 <p>
   <a href="https://app.atomcut.net"><img src="assets/open-studio.png" alt="Open Studio in your browser" width="204" height="52"></a>
@@ -25,11 +25,17 @@ Animate position, color, effects, gradients, or individual points on a vector pa
 
 [Keyframes](docs/keyframes.md) · [Motion paths and curves](docs/motion-paths.md) · [Text animation](docs/text-animation.md) · [Components](docs/components.md)
 
-### Video editing, tracking, and audio
+### Video editing, color grading, and audio
 
 Trim, split, ripple edit, retime, and arrange footage across multiple tracks. Attach a graphic to tracked footage, isolate a subject, or use a chroma key. Grade a clip on the Color page, apply effects across layers with an adjustment layer, and mix audio with waveforms, keyframeable gain, fades, and EQ. Pro can generate word-timed captions from speech.
 
-[Timeline](docs/timeline.md) · [Motion tracking](docs/effects/tracking.md) · [Color page](docs/effects/color-page.md) · [Audio effects](docs/effects/audio.md)
+[Timeline](docs/timeline.md) · [Visual effects catalog](docs/effects.md) · [Color page](docs/effects/color-page.md) · [Audio effects](docs/effects/audio.md)
+
+### Motion tracking, 3D camera tracking, and depth compositing
+
+Track points, objects, planar surfaces, or deforming outlines to attach graphics, stabilize footage, and follow a subject with a blur or color grade. Solve a moving or tripod shot into a 3D scene, set the floor, origin, and scale, and place text or models in the footage. Use a depth track for subject occlusion, fog, lens blur, or a grade by distance.
+
+[Motion tracking](docs/effects/tracking.md) · [3D camera tracking](docs/effects/tracking.md#3d-camera-tracking-and-matchmoving) · [Depth compositing](docs/effects/tracking.md#depth) · [3D worlds](docs/3d.md)
 
 ### Vector drawing, flipbook, and static design
 
@@ -60,7 +66,16 @@ Ask the built-in AI agent to assemble an edit or animate a graphic. It works wit
 
 [AI agents](docs/ai.md) · [Connect a model](docs/ai/connect.md) · [MCP setup and examples](docs/ai/claude-code.md)
 
-### Export and extend
+### Availability and export formats
+
+| Access | Availability |
+| --- | --- |
+| Browser | [Open AtomCut Studio](https://app.atomcut.net) |
+| Desktop | [Download for macOS, Windows, or Linux](https://atomcut.net/download) |
+| Touch devices | Use the browser studio with [touch and pen controls](docs/touch.md) |
+| Free and Pro | [Compare export limits and AI availability](https://atomcut.net/upgrade) |
+
+### Export and automation
 
 Export MP4, WebM, GIF, PNG sequences, PDF, SVG, or Lottie. Use the Lottie fidelity report to check which layers and effects carry over. Build repeatable workflows with expressions, project scripts, or plugins that request access to specific editor capabilities.
 
@@ -75,7 +90,7 @@ Export MP4, WebM, GIF, PNG sequences, PDF, SVG, or Lottie. Use the Lottie fideli
 
 The free editor supports video export up to 720p without a watermark. Pro adds full-resolution export, AI agents, AI media generation, and auto-captions. [Compare Free and Pro.](https://atomcut.net/upgrade)
 
-[Follow the quick start](docs/quick-start.md) · [Browse all documentation](docs/README.md) · [See the full feature reference](docs/features.md)
+[Follow the quick start](docs/quick-start.md) · [Browse all documentation](docs/README.md) · [See the complete feature index](docs/features.md)
 
 ## Put AtomCut on your timeline
 

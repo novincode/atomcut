@@ -1,4 +1,4 @@
-# Tracking &amp; depth
+# Motion Tracking, 3D Camera Tracking & Depth
 
 [Documentation index](../README.md) · [Read on atomcut.net](https://atomcut.net/docs/effects/tracking)
 
@@ -28,7 +28,7 @@ Where it drifts, drag the outline back onto the subject. The stretch around your
 
 Trackers belong to the footage. Split, trim or speed up the clip and they stay glued to it; drop the same footage again and it’s already tracked. The tab lists everything that reads each tracker.
 
-## Solve the camera, then put things in the shot
+## 3D camera tracking and matchmoving
 
 Add a **Camera** track to moving footage and AtomCut works out where the camera went and what lens it used — Moving for a dolly or a handheld walk, Tripod for pans and tilts, or Auto.
 
