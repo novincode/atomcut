@@ -24,7 +24,7 @@ Drag a wheel to push its color anywhere on the ring; drag the center puck up or 
 
 ## Stack grades like nodes
 
-Color grade is one of the ten [layer effects](layer-effects.md), so add more than one to the same layer to build a primary + secondary correction — each card grades the output of the one below it. Every parameter keys the same way as any other property.
+Find Color grade in the [visual effects catalog](../effects.md#visual-layer-effects). Stack two cards for primary and secondary corrections. Each card grades the output of the one below it.
 
 ## Grade a whole scene at once
 
