@@ -23,7 +23,7 @@ Explore the features available in AtomCut on the web and desktop.
 
 - Worlds as comps: meshes, cameras, lights — every layer keyed like 2D
 - Any 2D layer in 3D: text, shapes, images, video, comps
-- Camera solve: a moving shot becomes a 3D scene; stand text on its floor and walls
+- [3D camera tracking](effects/tracking.md#3d-camera-tracking-and-matchmoving) turns moving footage into a 3D scene where you can place titles and models
 - Relief: a photo stood up in 3D by its own depth
 - Thickness with bevels; exact outlines or fast slabs
 - Materials: gold, chrome, glass, neon, toon and more
@@ -123,7 +123,7 @@ Explore the features available in AtomCut on the web and desktop.
 
 ## Effects, colour &amp; sound
 
-- 36 stackable, keyframeable effects on any layer
+- [Stackable, keyframeable visual effects](effects.md#visual-layer-effects)
 - The same stack on the whole frame, as a final pass
 - Shadow, glow, blur, motion blur, RGB split
 - Light rays, lens flares, travelling shine, live lightning
@@ -142,7 +142,7 @@ Explore the features available in AtomCut on the web and desktop.
 - Depth on any video or photo: fog, lens blur and rack focus, titles behind the subject
 - Grade by distance with depth windows
 - 4,555 CC0 sound effects, searchable in the studio
-- Sound stack: EQ, reverb, echo, compressor, drive
+- [Audio effects](effects.md#audio-effects) including EQ, compressor, reverb, echo, and modulation
 - Keyframed gain, fades, pitch and keep-pitch
 - Pattern fills, gradients and linked styles that inherit
 - Glass-loupe eyedropper and blend modes
